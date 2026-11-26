@@ -71,7 +71,8 @@ export class PhotoPrinter {
     if (progress > 0) project(this.context, this.paper, tray, progress);
   }
 
-  async print(photo, number, last) {
+  async print(photo, number, total) {
+    const last = number === total;
     const path = photo?.src ? new URL(photo.src, import.meta.url).href : "";
     const image = path ? await loadImage(path) : null;
     const demo = !path && !last;
@@ -97,7 +98,7 @@ export class PhotoPrinter {
       if (image) centeredPhoto(lcd, image, 175, 10, 170, 113);
       lcd.fillStyle = "#e1eacc";
       lcd.font = "bold 29px monospace";
-      lcd.fillText(String(number).padStart(2, "0") + " / 11", 22, 72);
+      lcd.fillText(String(number).padStart(2, "0") + " / " + String(total).padStart(2, "0"), 22, 72);
     }
 
     if (this.motion.matches || !this.context) {

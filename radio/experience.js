@@ -1,7 +1,7 @@
-import { story } from "./story.js?v=2";
+import { story } from "./story.js?v=3";
 import { SoundDesk } from "./sound.js";
 import { connectReceiver } from "./receiver.js";
-import { PhotoPrinter } from "./printer.js";
+import { PhotoPrinter } from "./printer.js?v=3";
 import { Typewriter } from "./typewriter.js?v=2";
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -50,7 +50,7 @@ soundButton.addEventListener("click", () => {
   if (enabled) void sound.unlock();
 });
 
-const frameCount = 11;
+const frameCount = story.photos.length + 1;
 const photoPrinter = new PhotoPrinter(document.querySelector("#printer-canvas"), sound, motion);
 const filmCounter = document.querySelector("#film-counter");
 const printerCaption = document.querySelector("#printer-caption");
@@ -86,7 +86,7 @@ async function printFrame(index) {
     marker.classList.toggle("current", step === index);
   });
 
-  const result = await photoPrinter.print(photo, number, last);
+  const result = await photoPrinter.print(photo, number, frameCount);
   photograph.hidden = !result.src;
   if (result.src) {
     photograph.src = result.src;

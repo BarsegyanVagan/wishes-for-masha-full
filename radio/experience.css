@@ -488,7 +488,8 @@ h1 em { color: var(--rose); font-weight: 600; }
   text-align: center;
 }
 
-.little-image img { height: 100%; object-fit: contain; background: #eadad0; }
+.little-image:has(img:not([hidden])) { aspect-ratio: 3 / 4; }
+.little-image img { height: 100%; min-height: 0; object-fit: contain; background: #eadad0; }
 .little-image span { padding: 11px; font-weight: 800; }
 .little-image.is-blank { box-shadow: inset 0 0 0 11px #faf0e7; border: 1px dashed #c998a2; }
 .little-print figcaption { padding: 8px 3px 5px; font: 400 clamp(1.45rem, 3vw, 2rem)/1.12 var(--hand); text-align: center; }
@@ -587,7 +588,6 @@ h1 em { color: var(--rose); font-weight: 600; }
   .film-actions .button { min-height: 45px; }
   .scene-head { align-items: center; margin-bottom: 13px; }
   .scene-head h1 { font-size: clamp(2.85rem, 11.1vw, 4.3rem); text-wrap: initial; }
-  .frame-marks { display: grid; grid-template-columns: repeat(6, 8px); justify-content: end; }
   .frame-marks span { width: 8px; height: 6px; }
   .message-paper h1 { font-size: clamp(2.55rem, 9vw, 4rem); }
 }
